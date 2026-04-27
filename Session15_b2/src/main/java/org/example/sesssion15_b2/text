@@ -1,0 +1,10 @@
+Phần 1 – Phân tích logic
+Trong Spring Data JPA, khi bạn viết một câu lệnh @Query dạng UPDATE/DELETE,
+mặc định nó chỉ được coi như một truy vấn đọc (select).
+Vì vậy, dù cú pháp JPQL đúng và không báo lỗi biên dịch,
+nó sẽ không thực thi thay đổi dữ liệu xuống Database.
+Để JPA hiểu rằng đây là một câu lệnh cập nhật,
+bạn cần thêm annotation @Modifying.
+Ngoài ra, vì đây là thao tác ghi dữ liệu, nó cần chạy trong một transaction (@Transactional).
+Nếu thiếu hai annotation này, câu lệnh sẽ bị bỏ qua hoặc chỉ chạy như một truy vấn “ảo”
+ mà không commit xuống DB.
